@@ -14,11 +14,14 @@ A profile lists your own terms to look for:
   level: any label, printed next to the finding; entries with level "public" are ignored
 """
 import argparse
+import base64
+import html
 import json
 import os
 import re
 import sys
 import unicodedata
+from urllib.parse import unquote
 
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 MAX_BYTES = 10_000_000
@@ -74,7 +77,7 @@ DETECTORS = [
     ("PAYMENT_CARD", r"(?<![\d.])[3-6]\d{3}(?:[ -]?\d){9,15}(?!\d)", luhn),
     ("TURKISH_ID", r"(?<!\d)[1-9]\d{10}(?!\d)", turkish_id),
     ("US_SSN", r"(?<![\d-])(?!000|666|9)\d{3}-(?!00)\d{2}-(?!0000)\d{4}(?![\d-])", None),
-    ("EMAIL", r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", real_email),
+    ("EMAIL", r"[\w.+-]+@(?:[\w-]+\.)+[A-Za-z]{2,}\b", real_email),
     ("PHONE", r"\+\d{1,3}(?:[ ().-]*\d){7,12}(?!\d)|(?<!\d)0[ (]*5\d{2}[ )-]*\d{3}[ -]?\d{2}[ -]?\d{2}(?!\d)", None),
 ]
 DETECTORS = [(kind, re.compile(pattern), check) for kind, pattern, check in DETECTORS]
@@ -82,7 +85,19 @@ DETECTORS = [(kind, re.compile(pattern), check) for kind, pattern, check in DETE
 
 def normalise(text):
     text = unicodedata.normalize("NFKD", text.replace("ı", "i"))
-    return "".join(c for c in text if not unicodedata.combining(c)).casefold()
+    return "".join(c for c in text if unicodedata.category(c) not in ("Mn", "Cf")).casefold()
+
+
+def decoded(line):
+    """Undo the encodings that hide text by accident: HTML, URL, JSON, base64 and "name [at] site [dot] com"."""
+    text = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), unquote(html.unescape(line)))
+    text = re.sub(r"\s*[\[(]\s*(at|dot)\s*[\])]\s*", lambda m: "@" if m.group(1).lower() == "at" else ".", text, flags=re.I)
+    for token in re.findall(r"[A-Za-z0-9+/]{8,}", line):
+        try:
+            text += " " + base64.b64decode(token + "=" * (-len(token) % 4)).decode("utf-8")
+        except ValueError:
+            pass
+    return text
 
 
 def load_profile(path):
@@ -97,7 +112,9 @@ def load_profile(path):
                 term = re.sub(r"\D", "", value)
             elif entry["match"] == "text":
                 words = r"[\W_]*".join(re.escape(word) for word in normalise(value).split())
-                term = re.compile(rf"(?<![a-z0-9]){words}(?![a-z])") if words else None
+                # Longer terms may carry a suffix (Turkish "Ayşegülün"); short ones would match inside other words.
+                end = "" if len(normalise(value)) >= 5 else "(?![a-z])"
+                term = re.compile(rf"(?<![a-z0-9]){words}{end}") if words else None
             else:
                 raise ValueError(f"unknown match type: {entry['match']}")
             if not term:
@@ -106,19 +123,36 @@ def load_profile(path):
     return terms
 
 
+def find_terms(text, terms):
+    found = set()
+    if terms:
+        for version in {text, re.sub(r"<[^>]*>", "", text)}:
+            plain, digits = normalise(version), re.sub(r"\D", "", version)
+            for kind, level, term in terms:
+                if term in digits if isinstance(term, str) else term.search(plain):
+                    found.add((kind, level))
+    return found
+
+
 def scan_line(line, terms):
     found = set()
-    for kind, pattern, check in DETECTORS:
-        for match in pattern.finditer(line):
-            if check is None or check(match.group(match.lastindex or 0)):
+    for version in {line, decoded(line)}:
+        for kind, pattern, check in DETECTORS:
+            if any(check is None or check(m.group(m.lastindex or 0)) for m in pattern.finditer(version)):
                 found.add((kind, "-"))
-                break
-    if terms:
-        plain, digits = normalise(line), re.sub(r"\D", "", line)
-        for kind, level, term in terms:
-            if term in digits if isinstance(term, str) else term.search(plain):
-                found.add((kind, level))
+        found |= find_terms(version, terms)
     return sorted(found)
+
+
+def scan_text(text, terms):
+    """Yield (line number, type, level), including terms that are broken across two lines."""
+    previous, seen = "", set()
+    for number, line in enumerate(text.splitlines(), 1):
+        here = set(scan_line(line, terms))
+        wrapped = find_terms(previous[-100:].rstrip() + line[:100].lstrip(), terms) - seen - here
+        for kind, level in sorted(here | wrapped):
+            yield number, kind, level
+        previous, seen = line, here
 
 
 def decode(data):
@@ -182,13 +216,12 @@ def main():
                 unchecked += 1
                 continue
             scanned += 1
-            for number, line in enumerate(text.splitlines(), 1):
-                for kind, level in scan_line(line, terms):
-                    print(f"{full}:{number}  {kind}  level={level}")
-                    found += 1
+            for number, kind, level in scan_text(text, terms):
+                print(f"{full}:{number}  {kind}  level={level}")
+                found += 1
 
     print(f"{scanned} scanned, {found} findings, {unchecked} not checked")
-    return 1 if found else 2 if unchecked else 0
+    return 1 if found else 2 if unchecked or not scanned else 0
 
 
 if __name__ == "__main__":

@@ -2,12 +2,14 @@
 
 All values are synthetic. Keys are assembled at run time so that secret scanners do not flag this file.
 """
+import base64
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import quote
 
 SCRIPT = Path(__file__).parent.parent / "skills" / "personal-cyber-guard" / "scripts" / "scan.py"
 
@@ -60,7 +62,7 @@ class ScanTest(unittest.TestCase):
     def test_ignores_placeholders_and_plain_text(self):
         code, out = self.scan(
             "mail test@example.com\npassword = os.environ['DB_PASSWORD']\nAPI_KEY=<your-key-here>\n"
-            "[SPII_REDACTED: IBAN]\nOrder 12345678901 shipped in 2026\n")
+            "[SPII_REDACTED: IBAN]\nreact@18.2.0 Order 12345678901 shipped in 2026\n")
         self.assertEqual(code, 0, out)
 
     def test_profile_terms_ignore_accents_separators_and_format(self):
@@ -73,6 +75,26 @@ class ScanTest(unittest.TestCase):
                 self.assertIn("MY_NAME  level=ask", self.scan(text, profile)[1])
         self.assertIn("MY_PHONE  level=never", self.scan("(555) 010-20-30", profile)[1])
         self.assertEqual(self.scan("Acme", profile)[0], 0)
+
+    def test_profile_terms_survive_encoding_and_line_breaks(self):
+        profile = {"entries": [
+            {"type": "MY_NAME", "level": "ask", "match": "text", "values": ["Çağrı Örnek"]},
+            {"type": "MY_PHONE", "level": "never", "match": "digits", "values": ["555 010 2030"]}]}
+        name = "Çağrı Örnek"
+        cases = {
+            "json": json.dumps(name), "url": quote(name), "html": name.encode("ascii", "xmlcharrefreplace").decode(),
+            "base64": base64.b64encode(name.encode()).decode(), "tags": "<b>Çağrı</b> <i>Örnek</i>",
+            "wrapped": "by Çağrı\n  Örnek", "invisible": "Çağ\u200brı Örnek", "suffix": "Çağrı Örneğin ve Çağrı Örnekin"}
+        for kind, text in cases.items():
+            with self.subTest(kind):
+                self.assertIn("MY_NAME", self.scan(text, profile)[1])
+        for text in ("tel=555%20010%2020%2030", "555 010\n2030"):
+            with self.subTest(text):
+                self.assertIn("MY_PHONE", self.scan(text, profile)[1])
+
+    def test_empty_folder_is_not_reported_as_clean(self):
+        result = subprocess.run([sys.executable, "-I", str(SCRIPT), str(self.dir)], capture_output=True)
+        self.assertEqual(result.returncode, 2)
 
     def test_file_name_is_checked(self):
         profile = {"entries": [{"type": "MY_NAME", "level": "ask", "match": "text", "values": ["Jane Example"]}]}

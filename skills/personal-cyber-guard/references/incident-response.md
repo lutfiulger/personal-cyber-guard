@@ -5,6 +5,10 @@ built to work on careful people.
 
 If someone is in physical danger, or threatens to hurt themselves, local emergency services come first.
 
+**Whenever you say "call the bank", say which number in the same sentence:** the one printed on the card or shown in the
+official app. The number that called or texted may belong to the scammer. If the scammer is still on the line, hang up
+first.
+
 ## First steps
 
 **Typed a password into a fake page**
@@ -13,7 +17,8 @@ If someone is in physical danger, or threatens to hurt themselves, local emergen
 3. Turn on two-step verification.
 
 **Shared a one-time code or approved an unexpected sign-in**
-Treat the account as taken over (below). If it was a bank code, call the bank now.
+Treat the account as taken over (below). If it was a bank code, first call the
+bank on the number printed on the card and ask them to block the account and stop any transfers.
 
 **Gave card or bank details, or sent money**
 1. Call the bank on the number printed on the card or in its official app. Ask them to block the card and to stop or

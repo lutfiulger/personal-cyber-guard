@@ -1,6 +1,6 @@
 ---
 name: personal-cyber-guard
-description: Helps everyday users protect themselves from cyber attacks and data leaks. Use when the user asks whether a message, link, call, file or website is a scam or phishing; wants to check an app, repo, browser extension, MCP server or AI skill before installing it; wants to secure accounts, passwords, devices or backups; thinks they were hacked, scammed or infected; or wants text, code, logs or files checked for passwords, API keys and personal data before sharing them.
+description: Helps everyday users protect themselves from cyber attacks and data leaks. Use when the user asks whether a message, link, call, file or website is a scam or phishing; wants to check an app, repo, browser extension, MCP server or AI skill before installing it; wants to secure accounts, passwords, devices or backups; thinks they were hacked, scammed or infected; handles other people's personal records; gets a message from the personal-cyber-guard hook; or wants text, code, logs or files checked for passwords, API keys and personal data before sharing, posting, uploading or pushing them.
 ---
 
 # personal-cyber-guard
@@ -17,6 +17,8 @@ clear next step before any explanation.
 | "Is this safe to install?" | Read `references/before-you-install.md` |
 | "How do I protect myself?" | Read `references/account-hardening.md` |
 | About to share, post, commit or upload something | Follow "Before sharing" below |
+| Working with customer, patient or staff records, or asked to anonymise something | Read `references/personal-data.md` |
+| The guard stopped, asked about or masked something, or the user wants to set it up | Read `references/guard.md` |
 
 ## Rules for every path
 
@@ -39,16 +41,16 @@ clear next step before any explanation.
 1. Ask where it is going if that is unclear. A public repo, a social post and a web search are all public.
 2. Scan it. The script runs offline and prints the location and type of each finding, never the value:
    `python <this skill's folder>/scripts/scan.py <file or folder>`
-   Users can add their own names, addresses and phone numbers with `--profile` (see `--help`).
-3. Read it too. The script knows patterns, not meaning. It misses a diagnosis, a home address, a travel date, or details
-   that identify someone only in combination. Open images, PDFs and office files yourself: the script marks them
-   `NOT CHECKED`. Photos can also carry the location where they were taken.
+   It also looks for the user's own name, address and numbers if they made a profile (`--init-profile`).
+3. Read it too. The script knows patterns, not meaning. It misses details that identify someone only in combination,
+   such as a city, a gym and a training time. Open whatever it marks `NOT CHECKED`: pictures, PDFs, pictures inside
+   office files.
 4. Sort what you found:
    - **Remove:** passwords, keys and tokens; identity numbers; bank and card details; health, religion, ethnicity,
      political views, sexual life and criminal records; home address; private photos.
    - **Ask first:** email addresses, phone numbers and names. List each item and where it would go.
-5. Mask in a **copy** and leave the original file intact. Use placeholders nobody can mistake for real data, such as
-   `[REDACTED: IBAN]`.
+5. Mask in a **copy** and leave the original file intact: `scan.py --redact FILE` prints a masked version of a text
+   file. Use placeholders nobody can mistake for real data, such as `[REDACTED: IBAN]`.
 6. Report types and counts, not values. If a live password or key was already shared, it must be **replaced**. Deleting
    the message or commit does not undo the leak.
 

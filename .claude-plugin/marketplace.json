@@ -1,0 +1,12 @@
+{
+  "name": "personal-cyber-guard",
+  "owner": { "name": "Merlger Co." },
+  "description": "Privacy and safety guard for Claude Code",
+  "plugins": [
+    {
+      "name": "personal-cyber-guard",
+      "source": "./",
+      "description": "Keeps passwords and keys out of your AI conversations, and stops your personal data from leaving without your yes."
+    }
+  ]
+}

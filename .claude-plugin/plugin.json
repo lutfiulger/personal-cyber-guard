@@ -1,0 +1,10 @@
+{
+  "name": "personal-cyber-guard",
+  "version": "1.0.0",
+  "description": "Keeps passwords and keys out of your AI conversations, and stops your personal data from leaving without your yes. Also helps with scams, hacked accounts and unsafe installs.",
+  "author": { "name": "Merlger Co." },
+  "homepage": "https://github.com/lutfiulger/personal-cyber-guard",
+  "repository": "https://github.com/lutfiulger/personal-cyber-guard",
+  "license": "MIT",
+  "keywords": ["privacy", "pii", "secrets", "security", "hooks", "gdpr", "kvkk", "phishing"]
+}

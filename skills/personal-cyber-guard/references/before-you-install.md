@@ -20,7 +20,10 @@ Look for:
 - Reading what it doesn't need: browser data, SSH keys, `.env` files, wallets, clipboard.
 - Sending data out: unknown addresses, webhooks, telemetry that is on by default.
 - In skills, prompts and tool descriptions: instructions to hide things from the user, skip confirmations, ignore earlier
-  rules or send file contents somewhere. Check for invisible characters and HTML comments.
+  rules or send file contents somewhere. `scan.py --untrusted FOLDER` finds invisible characters and common phrases
+  of this kind; it does not find every wording, so read the text as well.
+- In MCP servers: tool descriptions that talk about other tools, a server that is open to the whole network, and
+  versions that are not pinned. A description can change after it was approved.
 - Dependencies with unfamiliar or misspelled names.
 
 ## Answer

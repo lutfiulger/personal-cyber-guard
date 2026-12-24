@@ -10,6 +10,7 @@ The plugin adds hooks, so the checks run even if nobody thinks of them. Copying 
 | A web page or tool result contains hidden text or orders to an AI | Warns Claude |
 | A web request, search, MCP tool or sending command contains a secret or a "never" term | Stops it |
 | The same contains personal data, a picture or a PDF | Asks the user |
+| A command runs code straight from the internet or hides what it runs | Asks the user |
 
 ## If it stops you
 
@@ -40,7 +41,7 @@ don't ask for the values and don't open the file.
 - `level`: `never` is stopped, `ask` asks each time, `public` is ignored.
 - `match`: `text` ignores case, accents and separators; `digits` compares numbers only.
 - `allow`: text that is already public. `trusted_tools`: tools that keep data on this computer.
-- `disable`: switch parts off with `prompt`, `read`, `redact` or `send`.
+- `disable`: switch parts off with `prompt`, `read`, `redact`, `send` or `run`.
 
 ## Before a push
 
@@ -51,5 +52,5 @@ they have seen that list and agreed; "push it" alone is not that.
 ## What it cannot do
 
 It is a seat belt, not a wall. It sees known patterns and the user's own terms. It can miss a secret with an unusual
-format, a file that a script reads on its own, or data that leaves letter by letter. It does not read pictures or PDFs,
+format, a file that a script reads on its own, or data that leaves letter by letter. It does not read pictures, reads PDFs only partly,
 and it does not cover other programs. A stopped message can still be in local history files.

@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import detectors  # noqa: E402
 import files  # noqa: E402
+import risks  # noqa: E402
 
 NAME = "personal-cyber-guard"
 SCAN = os.path.join(HERE, "scan.py").replace("\\", "/")
@@ -216,6 +217,9 @@ def before_tool(event, profile):
         if reading:
             for path in secret_files_in(command):
                 return decide("deny", closed.format(re.split(r"[/\\]", path)[-1]))
+        if "run" not in profile.disable and any(kind.startswith("RUNS_") for _, kind in risks.find(command)):
+            return decide("ask", "this runs code straight from the internet or hides what it runs. Safer: download it, "
+                                 "read it, then run it.")
         if not sending or not OUTBOUND.search(command):
             return 0
         # user@host in a remote login is an address of a machine, not of a person.

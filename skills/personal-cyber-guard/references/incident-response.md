@@ -33,6 +33,13 @@ bank on the number printed on the card and ask them to block the account and sto
 3. Run a full scan with the system's own security tool. If someone had remote control, or a password stealer is likely,
    back up documents only and reinstall the system.
 
+**Pasted a command from a web page, or a password stealer is likely**
+1. Disconnect the device. Assume that saved passwords, open sign-ins and wallets were copied within a minute.
+2. From a clean device: email first, then bank and the rest. New password **and** sign out all sessions, because stolen
+   sessions work without a password.
+3. Move crypto to a new wallet made on a clean device. Replace keys and tokens stored on the computer.
+4. Reinstall the system. Use the old browser profile no more.
+
 **An account was taken over**
 1. Use the platform's official recovery page.
 2. Once in: new password, sign out all sessions, then check what the attacker may have left behind: recovery email and
@@ -49,6 +56,19 @@ bank on the number printed on the card and ask them to block the account and sto
 1. Revoke or replace it first. Assume it was copied within minutes.
 2. Check usage logs and billing.
 3. Only then clean up the post or the git history.
+
+**A package or tool the user installed turned out to be malicious**
+Follow "A compromised package" in `own-project.md`.
+
+**An AI agent did something it should not have**
+1. Stop it and disconnect its tools. Keep the conversation and logs.
+2. Check what it sent, changed and created, and replace the keys it could reach.
+3. Find the text that steered it (page, email, file, tool description) and remove that source. Then `ai-agents.md`.
+
+**Identity document or ID number leaked**
+1. Tell the bank, and ask the credit agency of the country for a warning or freeze if it offers one.
+2. Report it to the police; the report helps against contracts made in the user's name.
+3. Watch for unknown accounts, loans, phone contracts and company registrations.
 
 **Blackmail with private images**
 1. Don't pay and don't send more; payment usually brings new demands.

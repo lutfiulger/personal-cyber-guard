@@ -42,6 +42,7 @@ numaralarını kendin yaz. Dosya bilgisayarında kalır.
 | Komut, dosya ve araç sonuçları | Claude görmeden maskelenir | – |
 | Web istekleri, aramalar, MCP araçları, `curl`, `gh` … | durdurulur | sana sorulur |
 | Bu araçlarla giden dosyalar (Word ve Excel dahil) | durdurulur | sana sorulur |
+| İnternetten indirdiği kodu doğrudan çalıştıran komutlar | sana sorulur | sana sorulur |
 | Herkese açık yere `git push` ([isteğe bağlı](skills/personal-cyber-guard/references/guard.md#before-a-push)) | durdurulur | durdurulur |
 
 **Sırlar:** yaygın hizmetlerin anahtarları, şifreler, özel anahtarlar, bağlantı adresleri, cüzdan kelimeleri.
@@ -60,24 +61,30 @@ uyarır.
 | "Bankamdan gelen bu mesaj gerçek mi?" | Uyarı işaretleri ve doğrulama yolu |
 | "Linke tıkladım, şifremi yazdım" | Sırasıyla ilk adımlar |
 | "Bu eklenti / repo / skill güvenli mi?" | Çalıştırmadan inceleme |
+| "Bilgisayarımda virüs var mı?" | Adım adım bakılacak yerler |
+| "Yabancılar benim hakkımda ne bulabilir?" | Yapacağın aramalar ve ilk silinecekler |
+| "Yapay zekâ ajanım güvenli kurulmuş mu?" | Düzeltilecek araçlar, izinler ve anahtarlar |
+| "Repomu / küçük işletmemi nasıl korurum?" | Doğru sırayla kısa bir liste |
 | "Hesaplarımı nasıl korurum?" | Sıradaki üç adımın |
 | "Bu dosyadan kişisel bilgileri çıkar" | Maskeli kopya; asıl dosya değişmez |
 
-## Tarayıcıyı tek başına kullan
+## Betikleri tek başına kullan
 
 ```sh
 python skills/personal-cyber-guard/scripts/scan.py klasorum           # içinde ne var?
 python skills/personal-cyber-guard/scripts/scan.py --redact a.log     # maskeli kopya
-python skills/personal-cyber-guard/scripts/scan.py --untrusted repo   # gizli yazı ve yapay zekâya emirler
+python skills/personal-cyber-guard/scripts/scan.py --untrusted repo   # kurmadan önce: gizli yazı, kendi kendine çalışan kod
+python skills/personal-cyber-guard/scripts/message.py mail.eml        # kim gönderdi, linkler aslında nereye gidiyor?
 ```
 
-Bulduğu değeri asla yazmaz. Çıkış kodu: 0 temiz, 1 bulgu var, 2 bir kısmı kontrol edilemedi.
+Tarayıcı bulduğu değeri asla yazmaz. Office dosyalarındaki değişiklik izlerini, yorumları ve gizli sayfaları da bildirir.
+Çıkış kodu: 0 bulgu yok, 1 bulgu var, 2 bir kısmı kontrol edilemedi.
 
 ## Sınırlar
 
 - **Emniyet kemeridir, duvar değil.** Kalıpları ve kendi terimlerini bilir. Alışılmadık biçimli bir sır, dosyayı kendisi
   okuyan bir betik ya da harf harf gönderilen veri geçebilir.
-- Görsel ve PDF okumaz; kontrol edemediğini söyler.
+- Görselleri okumaz, PDF'leri ancak kısmen okur; kontrol edemediğini söyler.
 - Bütün cihazını değil Claude Code'u korur. Antivirüs değildir.
 - Claude'un okudukları yapay zekâ sağlayıcında işlenir. Kalkan orada sırları maskeler, kişisel bilgiyi maskelemez.
 - Claude yanılabilir. Para ya da güvenlik söz konusuysa bankana, polise ya da bir uzmana başvur.

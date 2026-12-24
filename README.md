@@ -40,6 +40,7 @@ your name, address and numbers yourself. The file stays on your computer.
 | Results of commands, files and tools | masked before Claude sees them | – |
 | Web requests, searches, MCP tools, `curl`, `gh` … | stopped | you are asked |
 | Files sent by those tools, including Word and Excel | stopped | you are asked |
+| Commands that run code straight from the internet | you are asked | you are asked |
 | `git push` to a public place ([optional](skills/personal-cyber-guard/references/guard.md#before-a-push)) | stopped | stopped |
 
 **Secrets:** keys and tokens of common services, passwords, private keys, connection strings, wallet phrases.
@@ -58,24 +59,30 @@ The plugin includes a skill for everyday problems. No security knowledge needed.
 | "Is this text from my bank real?" | Warning signs and how to verify |
 | "I clicked the link and typed my password" | The first steps, in order |
 | "Is this extension / repo / skill safe to install?" | A review without running it |
+| "Is there a virus on my computer?" | What to look at, step by step |
+| "What can strangers find about me?" | Searches to run and what to remove first |
+| "Is my AI agent set up safely?" | Tools, permissions and keys to fix |
+| "How do I protect my repo / my small business?" | A short list in the right order |
 | "How do I secure my accounts?" | Your next three steps |
 | "Remove personal data from this file" | A masked copy; the original stays as it is |
 
-## Use the scanner alone
+## Use the scripts alone
 
 ```sh
 python skills/personal-cyber-guard/scripts/scan.py my-folder          # what is in here?
 python skills/personal-cyber-guard/scripts/scan.py --redact a.log     # masked copy
-python skills/personal-cyber-guard/scripts/scan.py --untrusted repo   # hidden text and orders to an AI
+python skills/personal-cyber-guard/scripts/scan.py --untrusted repo   # before you install: hidden text, code that runs by itself
+python skills/personal-cyber-guard/scripts/message.py mail.eml        # who sent it, where do the links really go?
 ```
 
-It never prints the values it finds. Exit code: 0 clean, 1 findings, 2 something could not be checked.
+The scanner never prints the values it finds. It also reports tracked changes, comments and hidden sheets in office
+files. Exit code: 0 nothing found, 1 findings, 2 something could not be checked.
 
 ## Limits
 
 - **It is a seat belt, not a wall.** It knows patterns and your own terms. A secret in an unusual format, a script that
   reads a file by itself, or data sent letter by letter can get through.
-- It does not read pictures or PDFs; it tells you when it could not check something.
+- It does not read pictures and reads PDFs only partly; it tells you when it could not check something.
 - It protects Claude Code, not your whole device. It is not an antivirus.
 - What Claude reads is processed by your AI provider. The guard masks secrets there, not personal data.
 - Claude can be wrong. If money or safety is at stake, contact your bank, the police or a professional.

@@ -1,6 +1,6 @@
 ---
 name: personal-cyber-guard
-description: Helps everyday users protect themselves from cyber attacks and data leaks. Use when the user asks whether a message, link, call, file or website is a scam or phishing; wants to check an app, repo, browser extension, MCP server or AI skill before installing it; wants to secure accounts, passwords, devices or backups; thinks they were hacked, scammed or infected; handles other people's personal records; gets a message from the personal-cyber-guard hook; or wants text, code, logs or files checked for passwords, API keys and personal data before sharing, posting, uploading or pushing them.
+description: Helps everyday users protect themselves from cyber attacks and data leaks. Use when the user asks whether a message, link, call, file or website is a scam or phishing; wants to check an app, repo, package, browser extension, MCP server or AI skill before installing it; wants to use AI agents safely; wants to know what strangers can find about them; runs a small business, website or public repo and asks how to protect it; suspects a virus; wants to secure accounts, passwords, devices or backups; thinks they were hacked, scammed or infected; handles other people's personal records; gets a message from the personal-cyber-guard hook; or wants text, code, logs or files checked for passwords, API keys and personal data before sharing, posting, uploading or pushing them.
 ---
 
 # personal-cyber-guard
@@ -15,7 +15,12 @@ clear next step before any explanation.
 | Something already happened: clicked, paid, typed a password, lost access, strange activity | Read `references/incident-response.md` **first**; minutes matter |
 | "Is this message / link / call / site real?" | Read `references/suspicious-message.md` |
 | "Is this safe to install?" | Read `references/before-you-install.md` |
+| "My device is acting strange", "do I have a virus?" | Read `references/device-check.md` |
 | "How do I protect myself?" | Read `references/account-hardening.md` |
+| "What can people find about me online?" | Read `references/public-footprint.md` |
+| Setting up or checking an AI agent, its tools and permissions | Read `references/ai-agents.md` |
+| Protecting a repo, website or app the user publishes | Read `references/own-project.md` |
+| Protecting a small company or association | Read `references/small-business.md` |
 | About to share, post, commit or upload something | Follow "Before sharing" below |
 | Working with customer, patient or staff records, or asked to anonymise something | Read `references/personal-data.md` |
 | The guard stopped, asked about or masked something, or the user wants to set it up | Read `references/guard.md` |
@@ -44,7 +49,8 @@ clear next step before any explanation.
    It also looks for the user's own name, address and numbers if they made a profile (`--init-profile`).
 3. Read it too. The script knows patterns, not meaning. It misses details that identify someone only in combination,
    such as a city, a gym and a training time. Open whatever it marks `NOT CHECKED`: pictures, PDFs, pictures inside
-   office files.
+   office files. A black box drawn over text does not remove the text: in a PDF, try to select and copy it. For
+   `TRACKED_CHANGES`, `COMMENTS`, `HIDDEN_CONTENT` and `OLDER_VERSION_INSIDE`, share a clean export instead.
 4. Sort what you found:
    - **Remove:** passwords, keys and tokens; identity numbers; bank and card details; health, religion, ethnicity,
      political views, sexual life and criminal records; home address; private photos.

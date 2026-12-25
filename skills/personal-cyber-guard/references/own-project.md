@@ -24,6 +24,10 @@ For people who run a repository, a website or a small app. This is a first pass,
    - Do logs and error pages show passwords, tokens or personal data?
 6. **Recovery.** A backup that was restored once, and a note on who does what if a key leaks.
 
+**Before you report a hole,** follow the path in the code: where the input comes in, what should have stopped it, where it
+does damage. If you can name all three with file and line, it is a finding. If one is missing, it is a suspicion. Show it
+by reading or with a harmless test on a local copy with made-up data, never by attacking the live site.
+
 Test only what the user owns or has written permission for. For anything that handles payments, health or many people's
 data, recommend a professional review.
 

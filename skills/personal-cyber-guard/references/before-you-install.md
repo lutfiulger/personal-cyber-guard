@@ -48,5 +48,6 @@ it available to others, so never upload private documents.
 ## Answer
 
 Give a recommendation: **install**, **install with limits**, or **don't install**. Name the file and line behind each
-concern, and say which parts you did not read. For "with limits", be specific: pin the version, grant the fewest
+concern, and say which parts you did not read. "Don't install" can rest on a suspicion; call it one, so that nobody
+accuses a developer of something you have not seen. For "with limits", be specific: pin the version, grant the fewest
 permissions, use a separate account or a key with a spending limit, keep it away from sensitive folders.

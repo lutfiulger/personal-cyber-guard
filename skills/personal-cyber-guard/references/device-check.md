@@ -38,4 +38,5 @@ the **forwarding rules, filters and delegates**. A filter that hides messages fr
    keep working after a password change until they are ended.
 4. If it had control of the system, a clean reinstall is safer than removal. Bring back documents, not programs.
 
-Say what was checked and what was not. A clean list is no proof.
+Report as in "Reporting a check" in `SKILL.md`. An unknown program is a suspicion until its publisher, place and behaviour
+say more. A clean list is no proof.

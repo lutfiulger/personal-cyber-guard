@@ -13,5 +13,7 @@
 - New: tracked changes, comments and hidden sheets in office files are reported; PDFs are read partly.
 - New: guides for personal data, the guard, AI agents, checking a device, the public footprint, own projects and small
   businesses. More scam types and emergencies in the existing ones.
+- New: findings need evidence. Reports keep apart what was found, what is suspected, what was looked at and what is not
+  known.
 - More types of keys, identity numbers and personal data; fewer false alarms on code and hashes.
 - Changed: findings show `level=block`, `ask` or `note`. The label from the profile is no longer printed.
